@@ -4,17 +4,16 @@ const mysql = require('mysql2/promise');
 const app = express();
 app.use(express.json());
 
-// Configuración DIRECTA en el código (sin archivo .env)
 const pool = mysql.createPool({
-    host: 'localhost',       // Tu DB_HOST
-    user: 'root',            // Tu DB_USER
-    password: '',            // Tu DB_PASSWORD (vacío en XAMPP)
-    database: 'inf133_db',   // Tu DB_NAME
+    host: 'localhost',       
+    user: 'root',            
+    password: '',            
+    database: 'inf133_db',   
     waitForConnections: true,
     connectionLimit: 10
 });
 
-// 1. POST /categorias
+// 1. POST 
 app.post('/categorias', async (req, res) => {
     const { nombre, descripcion } = req.body;
     if (!nombre) return res.status(400).json({ error: 'El nombre es obligatorio' });
@@ -26,7 +25,7 @@ app.post('/categorias', async (req, res) => {
     }
 });
 
-// 2. GET /categorias
+// 2. GET
 app.get('/categorias', async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT * FROM categorias');
@@ -45,7 +44,7 @@ app.get('/categorias/:id', async (req, res) => {
 
         const [prodRows] = await pool.query('SELECT * FROM productos WHERE categoria_id = ?', [id]);
         
-        // CORRECCIÓN: Extraemos el primer objeto del arreglo de la categoría
+    
         const categoria = catRows[0];
         categoria.productos = prodRows;
 
@@ -74,7 +73,7 @@ app.patch('/categorias/:id', async (req, res) => {
     }
 });
 
-// 5. DELETE /categorias/:id (Delegando la cascada a SQL)
+// 5. DELETE /categorias/:id (Delegando a SQL)
 app.delete('/categorias/:id', async (req, res) => {
     const { id } = req.params;
     try {
